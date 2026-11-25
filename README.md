@@ -43,7 +43,7 @@ CSRF tricks the *user's browser* into acting; SSRF tricks the *server* into maki
 `ps`/`lsof`/`ss` for connections → check binary hash (VirusTotal) → parent process tree → persistence mechanisms (cron, launchd, registry) → network indicators (beaconing, DGA-looking domains).
 
 **A user reports their laptop "talks to a server in a country they don't know." First steps?**
-Identify the process owning the connection (per-process visibility tools like [Snitch](https://github.com/aixisstudio/Snitch) exist for this), check domain reputation, look at beaconing intervals, snapshot before killing.
+Identify the process owning the connection (per-process visibility tools like [Wiretap](https://github.com/aixisstudio/Wiretap) exist for this), check domain reputation, look at beaconing intervals, snapshot before killing.
 
 **How does DNS get abused?**
 Tunneling (data in TXT queries), DGA for C2, DNS-over-HTTPS to evade visibility, cache poisoning (mostly fixed by randomization + DNSSEC).
@@ -59,7 +59,7 @@ Named sources: advisories, vendor feeds, community, labs. A real answer with rea
 ## 🧪 Scenario Questions (with answer frameworks)
 
 **"You find an unknown process beaconing to an IP every 60s. Walk me through it."**
-→ Identify the process (`lsof -i`, `ps`), hash it (VirusTotal), check persistence (launchd/registry/service), isolate the host, then hunt the same beacon pattern fleet-wide. Mention Snitch-style egress monitoring as the detection layer.
+→ Identify the process (`lsof -i`, `ps`), hash it (VirusTotal), check persistence (launchd/registry/service), isolate the host, then hunt the same beacon pattern fleet-wide. Mention Wiretap-style egress monitoring as the detection layer.
 
 **"How would you detect data exfiltration over DNS?"**
 → Look for: high query volume to one domain, long labels (>63 chars), entropy in subdomains, TXT record abuse. Tools: dnstap, passive DNS, your own resolver logs.
@@ -83,7 +83,7 @@ Named sources: advisories, vendor feeds, community, labs. A real answer with rea
 Interviewers at junior level want: **honest "I don't know" + how you'd find out**, basic CIA triad fluency, knowing the difference between authN/authZ, and curiosity. Nobody expects you to recite RFCs.
 
 ---
-Maintained by [aixisstudio](https://github.com/aixisstudio) — author of [Snitch](https://github.com/aixisstudio/Snitch), the open-source application firewall.
+Maintained by [aixisstudio](https://github.com/aixisstudio) — author of [Wiretap](https://github.com/aixisstudio/Wiretap), the open-source application firewall.
 
 ## License
 
